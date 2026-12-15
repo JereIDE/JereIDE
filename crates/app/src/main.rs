@@ -69,7 +69,7 @@ fn main() -> Result<(), eframe::Error> {
                         );
                         fonts.families.insert(
                             eframe::egui::FontFamily::Name("jereide-bold".into()),
-                            vec!["IBMPlexSans-Bold".into(), "NotoEmoji-Regular".into()],
+                            vec!["IBMPlexSans-Bold".into()],
                         );
                     } else {
                         log::warn!(

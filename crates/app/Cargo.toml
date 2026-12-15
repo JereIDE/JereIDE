@@ -8,6 +8,8 @@ name = "JereIDE"
 path = "src/main.rs"
 
 [dependencies]
+# TODO: bump winit once https://github.com/rust-windowing/winit/pull/4784 merges —
+# it fixes the macOS emoji picker / Character Viewer dropping insertText (winit#3342).
 eframe = { version = "0.37", features = ["inspection"] }
 egui_extras = { version = "0.37", features = ["all_loaders"] }
 log = "0.4"
