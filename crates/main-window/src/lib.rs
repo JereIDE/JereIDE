@@ -680,6 +680,11 @@ impl eframe::App for JereIDEApp {
                     let style = ui.style_mut();
                     style.visuals.extreme_bg_color = surface_bg();
                     style.spacing.item_spacing.y = ITEM_SPACING_Y;
+                    style.spacing.scroll = {
+                        let mut s = egui::style::ScrollStyle::floating();
+                        s.kinetic.rubber_band = false;
+                        s
+                    };
 
                     if !state.tabs.is_empty() {
                         jereide_ui::tab_strip::render_tab_strip(state, ui);

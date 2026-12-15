@@ -604,6 +604,12 @@ pub fn render_settings_window(ctx: &egui::Context, open: &mut bool) {
                 };
             }
 
+            let style = ui.style_mut();
+            style.spacing.scroll = {
+                let mut s = egui::style::ScrollStyle::floating();
+                s.kinetic.rubber_band = false;
+                s
+            };
             egui::ScrollArea::vertical()
                 .max_height(max_h - 150.0)
                 .show(ui, |ui| {

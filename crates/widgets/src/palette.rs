@@ -152,6 +152,13 @@ impl Palette {
                     self.last_mouse_pos = mouse_pos;
                 }
 
+                let style = ui.style_mut();
+                style.spacing.scroll = {
+                    let mut s = egui::style::ScrollStyle::floating();
+                    s.kinetic.rubber_band = false;
+                    s
+                };
+
                 let nav_key = nav_up || nav_down;
                 egui::ScrollArea::vertical()
                     .max_height(240.0)

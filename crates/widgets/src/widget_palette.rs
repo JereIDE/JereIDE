@@ -96,6 +96,14 @@ impl WidgetPalette {
                 ui.add_space(6.0);
 
                 let filter = self.filter.clone();
+
+                let style = ui.style_mut();
+                style.spacing.scroll = {
+                    let mut s = egui::style::ScrollStyle::floating();
+                    s.kinetic.rubber_band = false;
+                    s
+                };
+
                 egui::ScrollArea::vertical()
                     .max_height(240.0)
                     .auto_shrink([false, true])
