@@ -2,10 +2,10 @@ use std::sync::Arc;
 
 use eframe::egui;
 use egui::{
-    Align, Align2, AsIdSalt, AtomExt as _, AtomKind, AtomLayout, Atoms, Color32, Context,
-    CursorIcon, Event, EventFilter, FontSelection, Frame, Id, IdSalt, ImeEvent, IntoAtoms,
-    IntoSizedResult, Key, KeyboardShortcut, Margin, Modifiers, NumExt as _, Rect, Response, Sense,
-    SizedAtomKind, TextStyle, TextWrapMode, Ui, Vec2, Widget, WidgetInfo, WidgetWithState,
+    Align, Align2, AsIdSalt, AtomExt as _, AtomKind, Atoms, Color32, Context, CursorIcon, Event,
+    EventFilter, FontSelection, Frame, Id, IdSalt, ImeEvent, IntoAtoms, IntoSizedResult, Key,
+    KeyboardShortcut, Margin, Modifiers, NumExt as _, Rect, Response, Sense, SizedAtomKind,
+    TextStyle, TextWrapMode, Ui, Vec2, Widget, WidgetAtom, WidgetInfo, WidgetWithState,
     emath::TSTransform,
     epaint,
     os::OperatingSystem,
@@ -16,8 +16,6 @@ use egui::{
     text_selection::{CCursorRange, text_cursor_state::cursor_rect, visuals::paint_text_selection},
     vec2,
 };
-
-use eframe::egui::accesskit;
 
 use super::state::TextEditCursorPurpose;
 use super::{TextBuffer, TextEditOutput, TextEditState};
@@ -539,7 +537,7 @@ impl TextEdit<'_> {
         // the available width (in case of wrapping multiline text edits). But we show it later,
         // so we can clip it to the available size. Thus, extract it from the atom closure here.
         let mut get_galley = None;
-        let inner_rect_id = Id::new("text_edit_rect");
+        let inner_rect_id = IdSalt::new("text_edit_rect");
         let mut response = {
             let any_shrink = hint_text.any_shrink();
             // Ideally we could just do `let mut atoms = prefix` here, but that won't compile
@@ -656,7 +654,7 @@ impl TextEdit<'_> {
                 TextWrapMode::Truncate
             };
 
-            let mut allocated = AtomLayout::new(atoms)
+            let mut allocated = WidgetAtom::new(atoms)
                 .id(id)
                 .min_size(Vec2::new(allocate_width, min_height))
                 .max_width(allocate_width)
@@ -977,19 +975,10 @@ impl TextEdit<'_> {
             });
         }
 
-        let role = if password {
-            accesskit::Role::PasswordInput
-        } else if multiline {
-            accesskit::Role::MultilineTextInput
-        } else {
-            accesskit::Role::TextInput
-        };
-
         egui::text_selection::accesskit_text::update_accesskit_for_text_widget(
             ui.ctx(),
             id,
             cursor_range,
-            role,
             TSTransform::from_translation(galley_pos.to_vec2()),
             &galley,
         );

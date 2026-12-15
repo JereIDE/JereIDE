@@ -165,7 +165,7 @@ impl AppState {
     }
 
     pub fn editor_id(&self) -> egui::Id {
-        egui::Id::new(("editor", self.tabs[self.active_tab_index].id))
+        egui::Id::unique(("editor", self.tabs[self.active_tab_index].id))
     }
 
     pub fn current_tab_mut(&mut self) -> &mut Tab {

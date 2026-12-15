@@ -18,12 +18,12 @@ pub fn render_close_confirm_modal(
     let file_name = state.tabs[idx].file_name();
     let dim_rect = ctx.viewport_rect();
 
-    let dim_layer = egui::LayerId::new(egui::Order::Foreground, egui::Id::new("modal_dimmer"));
+    let dim_layer = egui::LayerId::new(egui::Order::Foreground, egui::Id::unique("modal_dimmer"));
     let dim_painter = ctx.layer_painter(dim_layer);
     dim_painter.rect_filled(dim_rect, 0.0, egui::Color32::from_black_alpha(90));
 
     // No clicks outside!
-    egui::Area::new(egui::Id::new("modal_dimmer_interact"))
+    egui::Area::new(egui::Id::unique("modal_dimmer_interact"))
         .order(egui::Order::Foreground)
         .fixed_pos(dim_rect.min)
         .show(ctx, |ui| {
@@ -90,11 +90,11 @@ pub enum LargeFileAction {
 
 pub fn render_large_file_blocked(ctx: &egui::Context, size: u64) -> bool {
     let dim_rect = ctx.viewport_rect();
-    let dim_layer = egui::LayerId::new(egui::Order::Foreground, egui::Id::new("modal_dimmer"));
+    let dim_layer = egui::LayerId::new(egui::Order::Foreground, egui::Id::unique("modal_dimmer"));
     let dim_painter = ctx.layer_painter(dim_layer);
     dim_painter.rect_filled(dim_rect, 0.0, egui::Color32::from_black_alpha(90));
     // No clicks outside!
-    egui::Area::new(egui::Id::new("modal_dimmer_interact"))
+    egui::Area::new(egui::Id::unique("modal_dimmer_interact"))
         .order(egui::Order::Foreground)
         .fixed_pos(dim_rect.min)
         .show(ctx, |ui| {
@@ -142,11 +142,11 @@ pub fn render_large_file_warning(
     size: u64,
 ) -> Option<LargeFileAction> {
     let dim_rect = ctx.viewport_rect();
-    let dim_layer = egui::LayerId::new(egui::Order::Foreground, egui::Id::new("modal_dimmer"));
+    let dim_layer = egui::LayerId::new(egui::Order::Foreground, egui::Id::unique("modal_dimmer"));
     let dim_painter = ctx.layer_painter(dim_layer);
     dim_painter.rect_filled(dim_rect, 0.0, egui::Color32::from_black_alpha(90));
     // No clicks outside!
-    egui::Area::new(egui::Id::new("modal_dimmer_interact"))
+    egui::Area::new(egui::Id::unique("modal_dimmer_interact"))
         .order(egui::Order::Foreground)
         .fixed_pos(dim_rect.min)
         .show(ctx, |ui| {
@@ -208,10 +208,10 @@ pub fn render_large_file_warning(
 
 pub fn render_binary_file_dialog(ctx: &egui::Context, _path: &str) -> bool {
     let dim_rect = ctx.viewport_rect();
-    let dim_layer = egui::LayerId::new(egui::Order::Foreground, egui::Id::new("modal_dimmer"));
+    let dim_layer = egui::LayerId::new(egui::Order::Foreground, egui::Id::unique("modal_dimmer"));
     let dim_painter = ctx.layer_painter(dim_layer);
     dim_painter.rect_filled(dim_rect, 0.0, egui::Color32::from_black_alpha(90));
-    egui::Area::new(egui::Id::new("modal_dimmer_interact"))
+    egui::Area::new(egui::Id::unique("modal_dimmer_interact"))
         .order(egui::Order::Foreground)
         .fixed_pos(dim_rect.min)
         .show(ctx, |ui| {
@@ -251,11 +251,11 @@ pub fn render_about_dialog(ctx: &egui::Context, open: &mut bool) {
     }
 
     let dim_rect = ctx.viewport_rect();
-    let dim_layer = egui::LayerId::new(egui::Order::Foreground, egui::Id::new("about_dimmer"));
+    let dim_layer = egui::LayerId::new(egui::Order::Foreground, egui::Id::unique("about_dimmer"));
     let dim_painter = ctx.layer_painter(dim_layer);
     dim_painter.rect_filled(dim_rect, 0.0, egui::Color32::from_black_alpha(90));
 
-    egui::Area::new(egui::Id::new("about_dimmer_interact"))
+    egui::Area::new(egui::Id::unique("about_dimmer_interact"))
         .order(egui::Order::Foreground)
         .fixed_pos(dim_rect.min)
         .show(ctx, |ui| {

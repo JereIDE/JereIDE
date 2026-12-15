@@ -4,7 +4,7 @@ use eframe::egui;
 use egui::text::CCursorRange;
 
 pub struct TextEditOutput {
-    pub response: egui::AtomLayoutResponse,
+    pub response: egui::WidgetAtomResponse,
     pub galley: Arc<egui::Galley>,
     pub galley_pos: egui::Pos2,
     pub text_clip_rect: egui::Rect,

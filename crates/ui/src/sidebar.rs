@@ -265,7 +265,7 @@ pub fn render_sidebar(state: &mut AppState, ui: &mut egui::Ui) {
             );
             let handle = ui.interact(
                 handle_rect,
-                egui::Id::new("sidebar_resize_handle"),
+                egui::Id::unique("sidebar_resize_handle"),
                 egui::Sense::drag(),
             );
             if handle.dragged() {
