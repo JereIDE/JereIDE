@@ -110,11 +110,7 @@ pub fn render_title_bar(state: &mut AppState, ui: &mut egui::Ui, is_fullscreen: 
                     )
                     .on_hover_text("Show User Menu");
                 usericon_clicked.widget_info(|| {
-                    egui::WidgetInfo::labeled(
-                        egui::WidgetType::Button,
-                        ui.is_enabled(),
-                        "Show User Menu",
-                    )
+                    egui::WidgetInfo::labeled(egui::Role::Button, ui.is_enabled(), "Show User Menu")
                 });
                 egui::Popup::menu(&usericon_clicked)
                     .gap(TITLE_BAR_POPUP_GAP)

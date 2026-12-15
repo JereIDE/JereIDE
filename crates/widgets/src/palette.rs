@@ -90,7 +90,7 @@ impl Palette {
         let mut chosen: Option<&'static str> = None;
 
         let dim_rect = ctx.viewport_rect();
-        let clicked_outside = egui::Area::new(egui::Id::new("palette_dismiss"))
+        let clicked_outside = egui::Area::new(egui::Id::unique("palette_dismiss"))
             .order(egui::Order::Foreground)
             .fixed_pos(dim_rect.min)
             .show(ctx, |ui| ui.allocate_rect(dim_rect, egui::Sense::click()))

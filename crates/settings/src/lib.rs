@@ -510,7 +510,7 @@ pub fn render_settings_window(ctx: &egui::Context, open: &mut bool) {
         return;
     }
 
-    let backdrop_clicked = egui::Area::new(egui::Id::new("settings_modal_blocker"))
+    let backdrop_clicked = egui::Area::new(egui::Id::unique("settings_modal_blocker"))
         .order(egui::Order::Middle)
         .fixed_pos(screen.min)
         .show(ctx, |ui| {

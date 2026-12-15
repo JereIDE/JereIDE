@@ -57,7 +57,7 @@ impl SinglelinePalette {
         }
 
         let dim_rect = ctx.viewport_rect();
-        let clicked_outside = egui::Area::new(egui::Id::new("singleline_palette_dismiss"))
+        let clicked_outside = egui::Area::new(egui::Id::unique("singleline_palette_dismiss"))
             .order(egui::Order::Foreground)
             .fixed_pos(dim_rect.min)
             .show(ctx, |ui| ui.allocate_rect(dim_rect, egui::Sense::click()))
@@ -71,7 +71,7 @@ impl SinglelinePalette {
 
         let enter_pressed = ctx.input(|i| i.key_pressed(egui::Key::Enter));
         let window_width = dialog_width() + 120.0;
-        let input_id = egui::Id::new(title).with("input");
+        let input_id = egui::Id::unique(title).with("input");
 
         egui::Window::new(title)
             .title_bar(false)

@@ -460,7 +460,17 @@ impl eframe::App for JereIDEApp {
                 spread: 0,
                 color: egui::Color32::from_black_alpha(90),
             };
+            // egui 0.37 changed several visual things I didn't like, so manually reverting here.
+            visuals.widgets.noninteractive.corner_radius = egui::CornerRadius::same(2);
+            visuals.widgets.inactive.corner_radius = egui::CornerRadius::same(2);
+            visuals.widgets.hovered.corner_radius = egui::CornerRadius::same(3);
+            visuals.widgets.active.corner_radius = egui::CornerRadius::same(2);
+            visuals.widgets.open.corner_radius = egui::CornerRadius::same(2);
             ctx.set_visuals(visuals);
+            ctx.style_mut_of(ctx.theme(), |style| {
+                style.spacing.button_padding = egui::vec2(4.0, 1.0);
+                style.spacing.interact_size = egui::vec2(40.0, 18.0);
+            });
             self.last_settings_version = jereide_settings::settings_version();
             self.visuals_initialized = true;
         }

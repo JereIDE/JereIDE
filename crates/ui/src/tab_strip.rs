@@ -1,8 +1,6 @@
 use std::sync::Arc;
 
-use eframe::egui::{
-    self, Color32, FontId, Pos2, Rect, Sense, Stroke, Vec2, WidgetInfo, WidgetType,
-};
+use eframe::egui::{self, Color32, FontId, Pos2, Rect, Role, Sense, Stroke, Vec2, WidgetInfo};
 use jereide_core::AppState;
 use jereide_core::constants::{
     TAB_BORDER_WIDTH, TAB_CLOSE_BTN_RADIUS, TAB_CLOSE_BTN_SIZE, TAB_CLOSE_BTN_SPACING,
@@ -162,19 +160,19 @@ pub fn render_tab_strip(state: &mut AppState, ui: &mut egui::Ui) {
                 }
 
                 let tab_resp = ui
-                    .interact(rect, egui::Id::new(("tab", idx)), Sense::click())
+                    .interact(rect, egui::Id::unique(("tab", idx)), Sense::click())
                     .on_hover_cursor(egui::CursorIcon::PointingHand);
                 let close_resp = ui
-                    .interact(close_rect, egui::Id::new(("close", idx)), Sense::click())
+                    .interact(close_rect, egui::Id::unique(("close", idx)), Sense::click())
                     .on_hover_cursor(egui::CursorIcon::PointingHand)
                     .on_hover_text("Close Tab");
 
                 tab_resp.widget_info(|| {
-                    WidgetInfo::labeled(WidgetType::Button, ui.is_enabled(), l.galley.text())
+                    WidgetInfo::labeled(Role::Button, ui.is_enabled(), l.galley.text())
                 });
                 close_resp.widget_info(|| {
                     WidgetInfo::labeled(
-                        WidgetType::Button,
+                        Role::Button,
                         ui.is_enabled(),
                         format!("Close {}", l.galley.text()),
                     )
