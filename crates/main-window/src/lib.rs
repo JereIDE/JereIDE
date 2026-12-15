@@ -490,7 +490,10 @@ impl eframe::App for JereIDEApp {
 
         if !self.app_menu.is_initialized() {
             let raw = frame.window_handle().ok().map(|h| h.as_raw());
-            self.app_menu.init(raw);
+            self.app_menu.init(raw, {
+                let ctx = ctx.clone();
+                move || ctx.request_repaint()
+            });
             self.app_menu.set_initialized();
         }
 

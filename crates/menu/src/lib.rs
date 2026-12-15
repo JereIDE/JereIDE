@@ -1,3 +1,4 @@
+use crossbeam_channel::{Receiver, Sender, unbounded};
 use muda::{
     Menu, MenuEvent, MenuId, MenuItem, PredefinedMenuItem, Submenu, accelerator::Accelerator,
 };
@@ -6,7 +7,8 @@ use raw_window_handle::RawWindowHandle;
 /// A struct about the menu.
 pub struct AppMenu {
     menu: Menu,
-    receiver: &'static crossbeam_channel::Receiver<MenuEvent>,
+    events_tx: Sender<MenuId>,
+    events_rx: Receiver<MenuId>,
     initialized: bool,
 }
 
@@ -133,15 +135,22 @@ impl AppMenu {
         menu.append(&view_menu).ok();
         menu.append(&help_menu).ok();
 
-        let receiver = MenuEvent::receiver();
+        let (events_tx, events_rx) = unbounded();
         Self {
             menu,
-            receiver,
+            events_tx,
+            events_rx,
             initialized: false,
         }
     }
 
-    pub fn init(&self, _raw: Option<RawWindowHandle>) {
+    pub fn init(&self, _raw: Option<RawWindowHandle>, wake: impl Fn() + Send + Sync + 'static) {
+        let events_tx = self.events_tx.clone();
+        MenuEvent::set_event_handler(Some(move |event: MenuEvent| {
+            let _ = events_tx.send(event.id);
+            wake();
+        }));
+
         #[cfg(target_os = "macos")]
         self.menu.init_for_nsapp();
 
@@ -153,8 +162,8 @@ impl AppMenu {
 
     pub fn poll_events(&self) -> Vec<MenuId> {
         let mut events = Vec::new();
-        while let Ok(event) = self.receiver.try_recv() {
-            events.push(event.id);
+        while let Ok(id) = self.events_rx.try_recv() {
+            events.push(id);
         }
         events
     }
