@@ -569,6 +569,31 @@ impl SyntaxHighlighter {
 mod tests {
     use super::*;
 
+    #[test]
+    fn all_syntax_files_have_valid_patterns() {
+        let dir = jereide_data::data_dir().expect("data directory");
+        let mut checked = 0;
+        for entry in std::fs::read_dir(&dir).expect("read data directory") {
+            let path = entry.expect("dir entry").path();
+            let Some(name) = path.file_name().and_then(|n| n.to_str()) else {
+                continue;
+            };
+            if !name.ends_with(".json") || name == "languages.json" {
+                continue;
+            }
+            let content = std::fs::read_to_string(&path).expect("read syntax file");
+            let file: SyntaxFile = serde_json::from_str(&content).expect("parse syntax file");
+            for pattern in &file.syntax.patterns {
+                assert!(
+                    compile_pattern(pattern).is_some(),
+                    "{name} has an invalid pattern: {pattern:?}"
+                );
+            }
+            checked += 1;
+        }
+        assert!(checked >= 21, "expected all syntax files to be checked");
+    }
+
     fn section_colors(text: &str) -> Vec<(usize, usize, Color32)> {
         let mut hl = SyntaxHighlighter::new(14.0, Some("md"));
         let job = hl.highlight(text);

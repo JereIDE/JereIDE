@@ -1,0 +1,38 @@
+{
+  "syntax": {
+    "name": "YAML",
+    "files": ["\\.ya?ml$"],
+    "symbols": {
+      "False": "literal",
+      "NULL": "literal",
+      "No": "literal",
+      "Null": "literal",
+      "Off": "literal",
+      "On": "literal",
+      "True": "literal",
+      "Yes": "literal",
+      "false": "literal",
+      "no": "literal",
+      "null": "literal",
+      "off": "literal",
+      "on": "literal",
+      "true": "literal",
+      "yes": "literal"
+    },
+    "patterns": [
+      {"type": "comment", "pattern": "#.*"},
+      {"type": "keyword", "pattern": "---.*"},
+      {"type": "keyword", "pattern": "\\.\\.\\."},
+      {"type": "keyword2", "pattern": "[ \\t]*[A-Za-z0-9_.-]+\\s*:"},
+      {"type": "string", "pattern": "\"(\\\\.|[^\"\\\\])*\""},
+      {"type": "string", "pattern": "'[^'\\n]*'"},
+      {"type": "keyword", "pattern": "[&*][A-Za-z0-9_-]+"},
+      {"type": "keyword", "pattern": "![A-Za-z0-9_!/-]+"},
+      {"type": "literal", "pattern": "- "},
+      {"type": "operator", "pattern": "[|>][-+]?"},
+      {"type": "number", "pattern": "[+-]?(?:0x[0-9a-fA-F_]+|0o[0-7_]+|[0-9][0-9_]*(?:\\.[0-9_]+)?(?:[eE][+-]?[0-9]+)?)"},
+      {"type": "operator", "pattern": "[:{}\\[\\],&*?!|>]"},
+      {"type": "symbol", "pattern": "[A-Za-z_][A-Za-z0-9_.-]*"}
+    ]
+  }
+}

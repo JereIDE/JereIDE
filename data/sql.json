@@ -1,0 +1,21 @@
+{
+  "syntax": {
+    "name": "SQL",
+    "files": ["\\.sql$"],
+    "symbols": {
+    },
+    "patterns": [
+      {"type": "comment", "pattern": "--.*"},
+      {"type": "comment", "start": "/\\*", "end": "\\*/"},
+      {"type": "string", "pattern": "[Nn]?'(?:[^']|'')*'"},
+      {"type": "string", "pattern": "\"[^\"]*\""},
+      {"type": "keyword", "pattern": "(?i)\\b(?:add|all|alter|and|any|as|asc|between|by|case|check|column|commit|constraint|create|cross|database|default|delete|desc|distinct|drop|else|end|exists|foreign|from|full|group|having|if|in|index|inner|insert|intersect|into|is|join|key|left|like|limit|natural|not|null|offset|on|or|order|outer|primary|references|right|rollback|select|set|table|then|to|transaction|trigger|union|unique|update|using|values|view|when|where|with)\\b"},
+      {"type": "keyword2", "pattern": "(?i)\\b(?:bigint|binary|bit|blob|boolean|char|character|date|datetime|decimal|double|float|int|integer|interval|json|numeric|real|smallint|text|time|timestamp|tinyint|uuid|varchar)\\b"},
+      {"type": "function", "pattern": "(?i)\\b(?:avg|cast|coalesce|concat|count|current_date|current_time|current_timestamp|extract|greatest|least|length|lower|max|min|now|nullif|round|substring|sum|trim|upper)\\b"},
+      {"type": "literal", "pattern": "(?i)\\b(?:true|false|null)\\b"},
+      {"type": "number", "pattern": "[+-]?(?:0[xX][0-9a-fA-F]+|[0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)"},
+      {"type": "operator", "pattern": "[\\-=<>!+*/%,;().|]"},
+      {"type": "symbol", "pattern": "[A-Za-z_][A-Za-z0-9_$]*"}
+    ]
+  }
+}

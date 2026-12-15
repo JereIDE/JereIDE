@@ -1,0 +1,25 @@
+{
+  "syntax": {
+    "name": "TOML",
+    "files": ["\\.toml$"],
+    "symbols": {
+      "false": "literal",
+      "inf": "literal",
+      "nan": "literal",
+      "true": "literal"
+    },
+    "patterns": [
+      {"type": "comment", "pattern": "#.*"},
+      {"type": "keyword", "pattern": "\\[\\[?[^\\]\\n]+\\]?\\]"},
+      {"type": "string", "start": "\"\"\"", "end": "\"\"\"", "escape": "\\"},
+      {"type": "string", "start": "'''", "end": "'''"},
+      {"type": "string", "pattern": "\"(\\\\.|[^\"\\\\])*\""},
+      {"type": "string", "pattern": "'[^'\\n]*'"},
+      {"type": "number", "pattern": "\\d{4}-\\d{2}-\\d{2}(?:[T ]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})?)?"},
+      {"type": "keyword2", "pattern": "[A-Za-z0-9_.-]+\\s*="},
+      {"type": "number", "pattern": "[+-]?(?:0x[0-9a-fA-F_]+|0o[0-7_]+|0b[01_]+|[0-9][0-9_]*(?:\\.[0-9_]+)?(?:[eE][+-]?[0-9]+)?)"},
+      {"type": "operator", "pattern": "[{}\\[\\],.=]"},
+      {"type": "symbol", "pattern": "[A-Za-z_][A-Za-z0-9_-]*"}
+    ]
+  }
+}

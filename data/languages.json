@@ -16,13 +16,13 @@
       "extensions": ["js", "jsx", "cjs", "mjs"],
       "name": "JavaScript",
       "indent_after": ["{", "(", "["],
-      "file": null
+      "file": "js"
     },
     {
       "extensions": ["ts", "tsx"],
       "name": "TypeScript",
       "indent_after": ["{", "(", "["],
-      "file": null
+      "file": "ts"
     },
     {
       "extensions": ["json", "jsonc", "ndjson", "jsonl", "json5", "ipynb"],
@@ -40,7 +40,7 @@
       "extensions": ["css"],
       "name": "CSS",
       "indent_after": ["{"],
-      "file": null
+      "file": "css"
     },
     {
       "extensions": ["md"],
@@ -52,79 +52,79 @@
       "extensions": ["toml"],
       "name": "TOML",
       "indent_after": [],
-      "file": null
+      "file": "toml"
     },
     {
       "extensions": ["yaml", "yml"],
       "name": "YAML",
       "indent_after": [],
-      "file": null
+      "file": "yaml"
     },
     {
       "extensions": ["sh", "zsh", "bash"],
       "name": "Shell",
       "indent_after": [],
-      "file": null
+      "file": "sh"
     },
     {
       "extensions": ["java"],
       "name": "Java",
       "indent_after": ["{", "(", "["],
-      "file": null
+      "file": "java"
     },
     {
       "extensions": ["c", "h"],
       "name": "C",
       "indent_after": ["{", "(", "["],
-      "file": null
+      "file": "c"
     },
     {
       "extensions": ["cpp", "cxx", "hpp", "hxx", "cc", "hh"],
       "name": "C++",
       "indent_after": ["{", "(", "["],
-      "file": null
+      "file": "cpp"
     },
     {
       "extensions": ["go"],
       "name": "Go",
       "indent_after": ["{", "(", "["],
-      "file": null
+      "file": "go"
     },
     {
       "extensions": ["rb"],
       "name": "Ruby",
       "indent_after": ["{", "(", "["],
-      "file": null
+      "file": "rb"
     },
     {
       "extensions": ["sql"],
       "name": "SQL",
       "indent_after": [],
-      "file": null
+      "file": "sql"
     },
     {
       "extensions": ["kt", "kts"],
       "name": "Kotlin",
       "indent_after": ["{", "(", "["],
-      "file": null
+      "file": "kt"
     },
     {
       "extensions": ["swift"],
       "name": "Swift",
       "indent_after": ["{", "(", "["],
-      "file": null
+      "file": "swift"
     },
     {
       "extensions": ["scala"],
       "name": "Scala",
       "indent_after": ["{", "(", "["],
-      "file": null
+      "file": "scala"
     },
     {
       "extensions": ["cs"],
       "name": "C#",
       "indent_after": ["{", "(", "["],
-      "file": null
+      "file": "cs"
     }
   ]
 }
