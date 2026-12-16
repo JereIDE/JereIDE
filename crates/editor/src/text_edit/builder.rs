@@ -714,6 +714,17 @@ impl TextEdit<'_> {
             }
         };
 
+        let galley_row_height = galley
+            .rows
+            .iter()
+            .map(|row| row.size.y)
+            .fold(0.0f32, f32::max);
+        let row_height = if galley_row_height > 0.0 {
+            galley_row_height
+        } else {
+            row_height
+        };
+
         // Don't send `OutputEvent::Clicked` when a user presses the space bar
         response.flags -= response::Flags::FAKE_PRIMARY_CLICKED;
         let pinned_text_left = inner_rect.left() + gutter_scroll_x;
@@ -742,7 +753,7 @@ impl TextEdit<'_> {
                 // text cursor preview:
                 let cursor_rect = TSTransform::from_translation(
                     inner_rect.min.to_vec2() - vec2(galley.rect.left(), 0.0),
-                ) * cursor_rect(&galley, &cursor_at_pointer, row_height);
+                ) * row_cursor_rect(&galley, &cursor_at_pointer, row_height);
                 text_selection::visuals::paint_cursor_end(&painter, ui.visuals(), cursor_rect);
             }
 
@@ -851,9 +862,10 @@ impl TextEdit<'_> {
 
                 let row = galley.rows.get(current_row_idx);
                 let row_y = row.map_or(galley_pos.y, |row| galley_pos.y + row.pos.y);
+                let row_h = row.map_or(row_height, |row| row.size.y);
                 let bar_rect = Rect::from_min_max(
                     pos2(ui.clip_rect().left(), row_y),
-                    pos2(response.rect.right(), row_y + row_height),
+                    pos2(response.rect.right(), row_y + row_h),
                 );
                 ui.painter().rect_filled(
                     bar_rect,
@@ -869,8 +881,9 @@ impl TextEdit<'_> {
             );
 
             if has_focus && let Some(cursor_range) = state.cursor.range(&galley) {
-                let primary_cursor_rect = cursor_rect(&galley, &cursor_range.primary, row_height)
-                    .translate(galley_pos.to_vec2() - vec2(galley.rect.left(), 0.0));
+                let primary_cursor_rect =
+                    row_cursor_rect(&galley, &cursor_range.primary, row_height)
+                        .translate(galley_pos.to_vec2() - vec2(galley.rect.left(), 0.0));
 
                 if response.changed() || selection_changed {
                     // Scroll to keep primary cursor in view:
@@ -936,8 +949,8 @@ impl TextEdit<'_> {
                 };
                 let x = pinned_text_left - gutter.line_number_right_offset;
                 gutter_painter.text(
-                    pos2(x, line_y),
-                    Align2::RIGHT_TOP,
+                    pos2(x, line_y + row.size.y / 2.0),
+                    Align2::RIGHT_CENTER,
                     line_num.to_string(),
                     gutter.font_id.clone(),
                     color,
@@ -1008,6 +1021,14 @@ fn mask_if_password(is_password: bool, text: &str) -> String {
     } else {
         text.to_owned()
     }
+}
+
+fn row_cursor_rect(galley: &Galley, cursor: &CCursor, row_height: f32) -> Rect {
+    let rect = cursor_rect(galley, cursor, row_height);
+    Rect::from_min_max(
+        pos2(rect.left(), rect.top() + 1.5),
+        pos2(rect.right(), rect.bottom() - 1.5),
+    )
 }
 
 // ----------------------------------------------------------------------------

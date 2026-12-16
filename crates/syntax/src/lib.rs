@@ -11,6 +11,8 @@ use jereide_settings::{
     text_default,
 };
 
+const LINE_HEIGHT_EXTRA: f32 = 4.0;
+
 #[derive(Debug, Deserialize)]
 struct SyntaxFile {
     syntax: SyntaxDef,
@@ -559,7 +561,19 @@ impl SyntaxHighlighter {
             return galley.clone();
         }
 
-        let galley = fonts.layout_job(self.highlight(text).clone());
+        let line_height = fonts.row_height(&self.font_id) + LINE_HEIGHT_EXTRA;
+        let mut job = self.highlight(text).clone();
+        if job.sections.is_empty() {
+            job.sections.push(egui::text::LayoutSection {
+                leading_space: 0.0,
+                byte_range: egui::text::ByteIndex(0)..egui::text::ByteIndex(0),
+                format: TextFormat::simple(self.font_id.clone(), text_default()),
+            });
+        }
+        for section in &mut job.sections {
+            section.format.line_height = Some(line_height);
+        }
+        let galley = fonts.layout_job(job);
         self.cached_galley = Some(galley.clone());
         galley
     }
