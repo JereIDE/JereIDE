@@ -33,7 +33,6 @@ fn lock_image() -> egui::Image<'static> {
 }
 
 pub fn render_tab_strip(state: &mut AppState, ui: &mut egui::Ui) {
-    let sidebar_open = state.sidebar_open;
     let available_w = ui.available_width();
 
     let font_id = FontId::monospace(tab_font_size());
@@ -215,24 +214,6 @@ pub fn render_tab_strip(state: &mut AppState, ui: &mut egui::Ui) {
                 }
             }
 
-            for idx in 0..state.tabs.len() {
-                if idx == 0 && sidebar_open {
-                    continue;
-                }
-                painter.vline(
-                    origin.x + layouts[idx].rect.left(),
-                    egui::Rangef::new(origin.y, origin.y + TAB_STRIP_HEIGHT),
-                    Stroke::new(TAB_BORDER_WIDTH, border()),
-                );
-            }
-            if let Some(last) = layouts.last() {
-                painter.vline(
-                    origin.x + last.rect.right(),
-                    egui::Rangef::new(origin.y, origin.y + TAB_STRIP_HEIGHT),
-                    Stroke::new(TAB_BORDER_WIDTH, border()),
-                );
-            }
-
             painter.rect_filled(
                 Rect::from_min_size(
                     Pos2::new(
@@ -256,6 +237,24 @@ pub fn render_tab_strip(state: &mut AppState, ui: &mut egui::Ui) {
                     0.0,
                     surface_bg(),
                 );
+            }
+
+            for idx in 1..state.tabs.len() {
+                painter.vline(
+                    origin.x + layouts[idx].rect.left(),
+                    egui::Rangef::new(origin.y, origin.y + TAB_STRIP_HEIGHT),
+                    Stroke::new(TAB_BORDER_WIDTH, border()),
+                );
+            }
+            if let Some(last) = layouts.last() {
+                let right_x = origin.x + last.rect.right();
+                if right_x < ui.clip_rect().right() - TAB_BORDER_WIDTH {
+                    painter.vline(
+                        right_x,
+                        egui::Rangef::new(origin.y, origin.y + TAB_STRIP_HEIGHT),
+                        Stroke::new(TAB_BORDER_WIDTH, border()),
+                    );
+                }
             }
 
             if content_resp.double_clicked() {
