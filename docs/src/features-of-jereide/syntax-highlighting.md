@@ -9,11 +9,27 @@ JereIDE colorizes code automatically as you type. Highlighting for the correct l
 
 Syntax definitions are stored as JSON files in the app's `data` directory. The following languages are built-in:
 
-- Rust
-- Python
+- C
+- C#
+- C++
+- CSS
+- Go
 - HTML
-- Markdown
+- Java
+- JavaScript
 - JSON
+- Kotlin
+- Markdown
+- Python
+- Ruby
+- Rust
+- Scala
+- Shell
+- SQL
+- Swift
+- TOML
+- TypeScript
+- YAML
 
 Other languages are coming, but if you really need support for one right now, look below.
 
@@ -22,6 +38,6 @@ Other languages are coming, but if you really need support for one right now, lo
 You could make AI generate a highlighting JSON file based on the ones already implemented.
 
 > [!IMPORTANT]
-> Because some languages have complex syntax and is hard to highlight by plain regex(for example, Markdown and HTML), it would take some code editing to implement for these languages. Make sure your language is completely highlightable by plain regex.
+> Because some languages have complex syntax and is hard to highlight by plain regex, it would take some code editing to implement for these languages. Make sure your language is completely highlightable by plain regex.
 
 Modify the app's `data` directory. Create a new JSON file and define the highlighting for your definition. Then you edit `languages.json` to point to the new file.
