@@ -11,6 +11,7 @@ use jereide_settings::{
     accent, border, elevated_bg, hover_bg, surface_bg, tab_font_size, text_default, text_primary,
     text_secondary,
 };
+use jereide_widgets::icon;
 
 struct TabLayout {
     rect: Rect,
@@ -25,18 +26,10 @@ struct TabLayout {
 
 const TAB_LOCK_ICON_SIZE: f32 = 12.0;
 
-fn lock_image() -> egui::Image<'static> {
-    let bytes = jereide_data::data_dir()
-        .map(|dir| std::fs::read(dir.join("lock.png")).unwrap_or_default())
-        .unwrap_or_default();
-    egui::Image::from_bytes("lock.png", bytes).max_height(TAB_LOCK_ICON_SIZE)
-}
-
 pub fn render_tab_strip(state: &mut AppState, ui: &mut egui::Ui) {
     let available_w = ui.available_width();
 
     let font_id = FontId::monospace(tab_font_size());
-    let lock_image = lock_image();
 
     // Layout tabs in content coordinates (starting from x = 0).
     let mut layouts: Vec<TabLayout> = Vec::with_capacity(state.tabs.len());
@@ -155,7 +148,7 @@ pub fn render_tab_strip(state: &mut AppState, ui: &mut egui::Ui) {
                 if l.has_dot {
                     painter.circle_filled(dot_pos, TAB_MODIFIED_DOT_RADIUS, accent());
                 } else if l.is_read_only {
-                    lock_image.paint_at(ui, lock_rect);
+                    icon::paint_at(ui, "lock", lock_rect, text_color);
                 }
 
                 let tab_resp = ui

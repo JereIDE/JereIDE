@@ -2239,7 +2239,10 @@ name = "jereide-widgets"
 version = "0.30.1"
 dependencies = [
  "eframe",
+ "egui_extras",
+ "jereide-data",
  "jereide-settings",
+ "log",
 ]
 
 [[package]]

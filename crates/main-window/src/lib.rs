@@ -447,6 +447,7 @@ impl JereIDEApp {
 impl eframe::App for JereIDEApp {
     fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
         let ctx = ui.ctx().clone();
+        jereide_widgets::icon::register(&ctx);
 
         if !self.visuals_initialized
             || jereide_settings::settings_version() != self.last_settings_version
