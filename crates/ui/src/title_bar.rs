@@ -84,7 +84,7 @@ pub fn render_title_bar(state: &mut AppState, ui: &mut egui::Ui, is_fullscreen: 
                 let usericon_clicked = ui
                     .add_sized(
                         egui::vec2(d, d),
-                        egui::Button::new(egui::RichText::new(icon::text("person")).size(14.0))
+                        egui::Button::new(egui::RichText::new(icon::text("person")).size(12.0))
                             .corner_radius(d / 2.0),
                     )
                     .on_hover_text("Show User Menu");
