@@ -69,6 +69,7 @@ pub fn register(ctx: &egui::Context) {
                     glyph
                         .with_height(HEIGHT_EM)
                         .with_baseline_offset(BASELINE_OFFSET_EM)
+                        .with_color(false)
                         .into_rasterizer(ch.to_string()),
                 ),
                 Err(err) => log::warn!("failed to parse icon {name}.svg: {err}"),

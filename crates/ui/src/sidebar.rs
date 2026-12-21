@@ -13,6 +13,7 @@ use jereide_fs::{DirectoryEntry, list_directory};
 use jereide_settings::{
     bold_folders, border, destructive, surface_bg, text_default, text_muted, text_secondary,
 };
+use jereide_widgets::icon;
 
 const INDENT: f32 = 16.0;
 const MIN_SIDEBAR_WIDTH: f32 = 150.0;
@@ -118,7 +119,7 @@ fn render_entries(state: &mut AppState, ui: &mut egui::Ui, dir: &Path, depth: us
             let full_width = ui.available_width();
             let button = egui::Button::new((
                 spacer,
-                egui::RichText::new(format!("⚠ {}", err))
+                egui::RichText::new(format!("{} {}", icon::text("warning"), err))
                     .color(destructive())
                     .italics(),
             ))
@@ -140,23 +141,21 @@ fn render_entries(state: &mut AppState, ui: &mut egui::Ui, dir: &Path, depth: us
                 .map(|m| m.is_dir())
                 .unwrap_or(false);
             let full_width = ui.available_width();
-            let label = format!("📎 {}", entry.name);
             let color = if target_is_dir {
                 text_default()
             } else {
                 text_secondary()
             };
-            let text = egui::RichText::new(label).color(color);
-            let text = if target_is_dir && bold_folders() {
+            let mut text = egui::RichText::new(entry.name.as_str()).color(color);
+            if target_is_dir && bold_folders() {
                 let base = egui::TextStyle::Button.resolve(ui.style());
-                text.font(egui::FontId::new(
+                text = text.font(egui::FontId::new(
                     base.size,
                     egui::FontFamily::Name("jereide-bold".into()),
-                ))
-            } else {
-                text
-            };
-            let button = egui::Button::new((spacer, text))
+                ));
+            }
+            let icon_text = egui::RichText::new(icon::text("paperclip")).color(text_default());
+            let button = egui::Button::new((spacer, icon_text, text))
                 .corner_radius(egui::CornerRadius::ZERO)
                 .frame_when_inactive(false)
                 .min_size(egui::vec2(full_width, 0.0));
@@ -165,19 +164,19 @@ fn render_entries(state: &mut AppState, ui: &mut egui::Ui, dir: &Path, depth: us
             }
         } else if entry.is_directory {
             let expanded = EXPANDED.with(|set| set.borrow().contains(&full_path_str));
-            let label = format!("{} {}", if expanded { "📂" } else { "📁" }, entry.name);
-            let text = egui::RichText::new(label).color(text_default());
-            let text = if bold_folders() {
+            let mut text = egui::RichText::new(entry.name.as_str()).color(text_default());
+            if bold_folders() {
                 let base = egui::TextStyle::Button.resolve(ui.style());
-                text.font(egui::FontId::new(
+                text = text.font(egui::FontId::new(
                     base.size,
                     egui::FontFamily::Name("jereide-bold".into()),
-                ))
-            } else {
-                text
-            };
+                ));
+            }
+            let icon_text =
+                egui::RichText::new(icon::text(if expanded { "folder_open" } else { "folder" }))
+                    .color(text_default());
             let full_width = ui.available_width();
-            let button = egui::Button::new((spacer, text))
+            let button = egui::Button::new((spacer, icon_text, text))
                 .corner_radius(egui::CornerRadius::ZERO)
                 .frame_when_inactive(false)
                 .min_size(egui::vec2(full_width, 0.0));
@@ -196,12 +195,14 @@ fn render_entries(state: &mut AppState, ui: &mut egui::Ui, dir: &Path, depth: us
             }
         } else {
             let full_width = ui.available_width();
-            let label = format!("📄 {}", entry.name);
-            let button =
-                egui::Button::new((spacer, egui::RichText::new(label).color(text_secondary())))
-                    .corner_radius(egui::CornerRadius::ZERO)
-                    .frame_when_inactive(false)
-                    .min_size(egui::vec2(full_width, 0.0));
+            let button = egui::Button::new((
+                spacer,
+                egui::RichText::new(icon::text("file")).color(text_default()),
+                egui::RichText::new(entry.name.as_str()).color(text_secondary()),
+            ))
+            .corner_radius(egui::CornerRadius::ZERO)
+            .frame_when_inactive(false)
+            .min_size(egui::vec2(full_width, 0.0));
             if ui.add(button).clicked() {
                 state.pending_open_file = Some(full_path_str);
             }
