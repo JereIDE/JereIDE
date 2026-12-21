@@ -5,4 +5,7 @@ edition = "2024"
 
 [dependencies]
 eframe = "0.37"
+egui_extras = { version = "0.37", features = ["svg"] }
+jereide-data = { path = "../datadir" }
 jereide-settings = { path = "../settings" }
+log = "0.4"

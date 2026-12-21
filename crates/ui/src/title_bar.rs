@@ -1,34 +1,11 @@
-use std::sync::OnceLock;
-
 use eframe::egui;
 use jereide_core::constants::{
     TAB_BORDER_WIDTH, TITLE_BAR_FULLSCREEN_SPACE, TITLE_BAR_HEIGHT, TITLE_BAR_POPUP_GAP,
     TITLE_BAR_TRAFFIC_SPACE,
 };
 use jereide_core::{AppState, CurrentView};
-use jereide_data::data_dir;
 use jereide_settings::{border, elevated_bg, title_bar_font_size};
-
-fn alpha_image() -> egui::Image<'static> {
-    static BYTES: OnceLock<Vec<u8>> = OnceLock::new();
-    let bytes = BYTES.get_or_init(|| {
-        data_dir()
-            .map(|dir| std::fs::read(dir.join("alpha.png")).unwrap_or_default())
-            .unwrap_or_default()
-    });
-    egui::Image::from_bytes("alpha.png", bytes.clone()).max_height(19.0)
-}
-
-fn user_icon_image() -> egui::Image<'static> {
-    static BYTES: OnceLock<Vec<u8>> = OnceLock::new();
-    let bytes = BYTES.get_or_init(|| {
-        data_dir()
-            .map(|dir| std::fs::read(dir.join("usericon.png")).unwrap_or_default())
-            .unwrap_or_default()
-    });
-    // TODO: I probably need the actual user icon thingy, perhaps from GitHub or Gravatar?
-    egui::Image::from_bytes("usericon.png", bytes.clone()).max_height(19.0)
-}
+use jereide_widgets::icon;
 
 pub fn render_title_bar(state: &mut AppState, ui: &mut egui::Ui, is_fullscreen: bool) {
     let available = ui.available_size();
@@ -91,7 +68,7 @@ pub fn render_title_bar(state: &mut AppState, ui: &mut egui::Ui, is_fullscreen: 
             if ui
                 .add(egui::Button::selectable(
                     state.current_view == CurrentView::Compose,
-                    ("Compose", alpha_image()),
+                    egui::RichText::new(format!("Compose {}", icon::text("sparkle"))),
                 ))
                 .on_hover_cursor(egui::CursorIcon::PointingHand)
                 .clicked()
@@ -102,11 +79,13 @@ pub fn render_title_bar(state: &mut AppState, ui: &mut egui::Ui, is_fullscreen: 
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 ui.add_space(TITLE_BAR_FULLSCREEN_SPACE);
 
+                // TODO: I probably need the actual user icon thingy, perhaps from GitHub or Gravatar?
                 let d = 20.0;
                 let usericon_clicked = ui
                     .add_sized(
                         egui::vec2(d, d),
-                        egui::Button::new(user_icon_image()).corner_radius(d / 2.0),
+                        egui::Button::new(egui::RichText::new(icon::text("person")).size(14.0))
+                            .corner_radius(d / 2.0),
                     )
                     .on_hover_text("Show User Menu");
                 usericon_clicked.widget_info(|| {
