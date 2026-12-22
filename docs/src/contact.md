@@ -12,4 +12,6 @@ GitHub Org: [JereIDE](https://github.com/jereide)
 
 Thanks to the people who developed mdBook, egui, and the people who developed everything in the dependency tree! These crates are awesome!
 
+Thanks LelelelingStudio(David Zhao) for helping me recover my GitHub account so that I can work on JereIDE again!
+
 And thanks to Dependabot for being the only one who submits PRs to me.
